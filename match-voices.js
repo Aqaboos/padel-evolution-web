@@ -54,7 +54,7 @@
 
   function fetchManifest() {
     if (!manifest && Date.now() >= retryAfter) {
-      manifest = fetch(new URL("manifest.json", url)).then(response => {
+      manifest = fetch(new URL("manifest.json", url), { cache: "no-cache" }).then(response => {
         if (!response.ok) throw new Error("Voice manifest " + response.status);
         return response.json();
       }).then(data => {
@@ -72,7 +72,7 @@
 
   function bufferFor(id) {
     if (!decoded.has(id)) {
-      decoded.set(id, fetch(new URL(id + ".wav", url)).then(response => {
+      decoded.set(id, fetch(new URL(id + ".wav", url), { cache: "no-cache" }).then(response => {
         if (!response.ok) throw new Error("Voice recording " + response.status);
         return response.arrayBuffer();
       }).then(bytes => context.decodeAudioData(bytes)).catch(error => {

@@ -118,4 +118,4 @@ ImageMagick is a build-time preparation tool outside `Assets`, not a new game ru
 Powered by Poly Haven: https://polyhaven.com (the public metadata API was used during this one-time local preparation; the shipped game does not call the API).
 
 
-Match voices were generated locally with hexgrad's Kokoro-82M v1.0, using sherpa-onnx. The umpire uses the George voice and player reactions use Michael. Model and author credits: https://huggingface.co/hexgrad/Kokoro-82M . Runtime tooling: https://github.com/k2-fsa/sherpa-onnx . Model weights and voice generation tools are not included in the browser download.
+Match voice recordings: Gemini 3.8 Flash TTS (Fola), Gemini 3.8 Flash TTS (Knox), produced in Google AI Studio. Per-clip credits are in voices/manifest.json.
