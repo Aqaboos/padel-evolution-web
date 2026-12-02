@@ -61,9 +61,9 @@
     const build = "Build/";
     const config = {
       arguments: [],
-      dataUrl: build + "bda9d1fd02bfe85e5e73703c1fad997d.data.unityweb",
+      dataUrl: build + "45129ac33103013b316f3b20f98168e4.data.unityweb",
       frameworkUrl: build + "715d9494913802913234a677cdf87560.framework.js.unityweb",
-      codeUrl: build + "df850e1783e0927b390f667a4d550917.wasm.unityweb",
+      codeUrl: build + "c3ae2a9380357df8ea00fb9548305171.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Padel Prototype",
       productName: "Padel 2.0",
@@ -84,7 +84,7 @@
     }
     retry.addEventListener("click", () => location.reload());
     const loader = document.createElement("script");
-    loader.src = build + "0f6e451edd465e801a2641d5c8d119da.loader.js";
+    loader.src = build + "79e8ed819ca7e3c5faea2975fef78eae.loader.js";
     loader.onerror = () => showError("The Unity loader could not be downloaded.");
     loader.onload = () => {
       createUnityInstance(canvas, config, value => {
