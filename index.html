@@ -29,13 +29,16 @@
     button:disabled { opacity: .55; cursor: default; }
     footer { font-size: .82rem; color: #b4c4c1; }
     footer a { color: inherit; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; }
+    .voice-disclosure { margin-left: .5em; }
+    @media (max-width: 560px) { footer { align-items: flex-end; } .voice-disclosure { display: block; margin: 0; } .controls button { padding-inline: .55rem; font-size: .88rem; } }
     @media (max-height: 520px) and (orientation: landscape) {
       main { align-items: start; } header, footer { padding-block: .2rem; } #stage { width: min(100%,calc((100dvh - 4.75rem) * 16 / 9)); }
     }
   </style>
 </head>
 <body>
-  <header><h1>Padel <span class="edition">2.0</span></h1><button id="fullscreen" disabled>Full screen</button></header>
+  <header><h1>Padel <span class="edition">2.0</span></h1><div class="controls"><button id="match-voices" type="button" aria-pressed="false">Enable voices</button><button id="fullscreen" disabled>Full screen</button></div></header>
   <main>
     <div id="stage">
       <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Padel game court"></canvas>
@@ -46,7 +49,8 @@
       </div>
     </div>
   </main>
-  <footer><span>Use a keyboard or press a button on your controller.</span><a href="credits.txt" target="_blank" rel="noopener">Credits</a></footer>
+  <footer><span>Use a keyboard or press a button on your controller. <span class="voice-disclosure">Match voices are AI-generated.</span></span><a href="credits.txt" target="_blank" rel="noopener">Credits</a></footer>
+  <script src="match-voices.js"></script>
   <script>
     const canvas = document.getElementById("game");
     const loading = document.getElementById("loading");
@@ -57,9 +61,9 @@
     const build = "Build/";
     const config = {
       arguments: [],
-      dataUrl: build + "58c7fa0bf4faaac1a17b26d90ea4161c.data.unityweb",
-      frameworkUrl: build + "625db0ed2aea4f5b93f9e0a72ed6180f.framework.js.unityweb",
-      codeUrl: build + "0c588025ee2f214855241f23d347fe9d.wasm.unityweb",
+      dataUrl: build + "bda9d1fd02bfe85e5e73703c1fad997d.data.unityweb",
+      frameworkUrl: build + "715d9494913802913234a677cdf87560.framework.js.unityweb",
+      codeUrl: build + "df850e1783e0927b390f667a4d550917.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Padel Prototype",
       productName: "Padel 2.0",
@@ -80,7 +84,7 @@
     }
     retry.addEventListener("click", () => location.reload());
     const loader = document.createElement("script");
-    loader.src = build + "218cd2dd4beede2885d7122b36df875c.loader.js";
+    loader.src = build + "0f6e451edd465e801a2641d5c8d119da.loader.js";
     loader.onerror = () => showError("The Unity loader could not be downloaded.");
     loader.onload = () => {
       createUnityInstance(canvas, config, value => {

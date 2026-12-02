@@ -116,3 +116,6 @@ The source textile repeats over approximately0.3m. Apply detail only to existing
 ImageMagick is a build-time preparation tool outside `Assets`, not a new game runtime dependency. Its downloaded archive, publisher digest, unchanged LICENSE/NOTICE and version output remain under `ExternalAssets/Upgrade-20261102`. The reproducible preparation script is `PreparePlayerSurfaceAssets.ps1` in that folder.
 
 Powered by Poly Haven: https://polyhaven.com (the public metadata API was used during this one-time local preparation; the shipped game does not call the API).
+
+
+Match voices were generated locally with hexgrad's Kokoro-82M v1.0, using sherpa-onnx. The umpire uses the George voice and player reactions use Michael. Model and author credits: https://huggingface.co/hexgrad/Kokoro-82M . Runtime tooling: https://github.com/k2-fsa/sherpa-onnx . Model weights and voice generation tools are not included in the browser download.
